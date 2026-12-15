@@ -5,6 +5,8 @@ Deck's siren and echo into C++, connected to sd88me's MPC wrapper, parameter
 system, native touchscreen skin, Q-Links and portable installer.
 Attribution and preserved notices are in [NOTICE.md](NOTICE.md) and [VENDORED.md](VENDORED.md).
 
+Using **stock Force 3.10.1**? See the [manual installation guide](docs/INSTALL_FORCE_STOCK.md) for the ZIP that does not require SSH or root access.
+
 Version 2.1.0 adds all twelve factory sounds to the Force's native **PRESET**
 selector in the top bar and fixes Q-Links on **Track Edit → Automation**.
 Parameter indices, UID and saved 2.0.0 projects stay compatible. Presets use only

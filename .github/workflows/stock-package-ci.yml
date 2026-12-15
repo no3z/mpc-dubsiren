@@ -1,0 +1,43 @@
+name: Stock Force package CI
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/stock-package-ci.yml'
+      - 'tools/package_stock_3101.py'
+      - 'dist/Dub-Force-Siren-2.1.0-mpc-armv7.zip'
+      - 'docs/INSTALL_FORCE_STOCK.md'
+      - 'README.md'
+  push:
+    branches: [main, 'stock-force-3.10.1']
+    paths:
+      - '.github/workflows/stock-package-ci.yml'
+      - 'tools/package_stock_3101.py'
+      - 'dist/Dub-Force-Siren-2.1.0-mpc-armv7.zip'
+      - 'docs/INSTALL_FORCE_STOCK.md'
+      - 'README.md'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Verify the original package and reproduce the stock ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=dist/Dub-Force-Siren-2.1.0-mpc-armv7.zip
+          temp="$(mktemp -d)"
+          python3 tools/package_stock_3101.py "$base" "$temp/stock.zip"
+          python3 tools/package_stock_3101.py "$base" "$temp/repeat.zip"
+          cmp "$temp/stock.zip" "$temp/repeat.zip"
+          unzip -tq "$temp/stock.zip"
+          printf x > "$temp/invalid.zip"
+          if python3 tools/package_stock_3101.py "$temp/invalid.zip" "$temp/rejected.zip"; then
+            echo "Unexpected acceptance of an unverified input" >&2
+            exit 1
+          fi
+          test ! -e "$temp/rejected.zip"
